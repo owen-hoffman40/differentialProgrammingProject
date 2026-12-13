@@ -1,0 +1,7 @@
+torch
+numpy
+opencv-python
+ultralytics
+wandb
+matplotlib
+acme_dataset @ git+https://github.com/social-navigation-group/sbpd-dataset-pipeline.git

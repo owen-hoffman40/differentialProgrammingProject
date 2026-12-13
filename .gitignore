@@ -1,0 +1,12 @@
+/*
+!/.gitignore
+!/requirements.txt
+!/src/
+
+/src/*
+!/src/*.py
+!/src/bytetrack.yaml
+
+/src/evaluate.py
+**/__pycache__/
+*.pyc
