@@ -144,7 +144,7 @@ def create_samples(frames, timestamps, odometry, yoloModel, device, encoder, pro
     pastLength = 16
     futureLength = 16
 
-    for start in range(0, len(frames) - pastLength - futureLength + 1, 32):
+    for start in range(0, len(frames) - pastLength - futureLength + 1, 4):
         
         pastFramesEnd = start + pastLength
         targets = make_navigation_targets(timestamps, odometry, pastFramesEnd - 1)
@@ -252,7 +252,7 @@ def main():
     # test_yolo_pose()
     test = False
     dataset_root = Path("/media/owen-hoff/data/datasets/ACME")
-    output_root = Path("/media/owen-hoff/data/diffProgrammingProject/processed_with_odometry")
+    output_root = Path("/media/owen-hoff/data/diffProgrammingProject/processed_with_stride4_umich")
     script_dir = Path(__file__).resolve().parent
     yoloModel = YOLO(str(script_dir / "yolo26l-pose.pt")) 
     
@@ -262,7 +262,7 @@ def main():
         device = "cpu"
     encoder, processor = load_visual_encoder(device)
 
-    for site in ("cmu", "gmu"):
+    for site in ("umich",):
         trajectories = list_trajectories(dataset_root, institution=site)
         output_dir = output_root / site
         output_dir.mkdir(parents=True, exist_ok = True)

@@ -10,3 +10,9 @@
 /src/evaluate.py
 **/__pycache__/
 *.pyc
+
+!/test/
+/test/*
+!/test/evaluate_scenario.py
+!/test/plot_paths.py
+!/test/plot_test_examples.py
