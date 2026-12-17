@@ -1,8 +1,3 @@
-"""Read-only checkpoint evaluation on geometric turn / image-crossing proxies.
-
-These labels use ground truth only for evaluation. Image-center crossings are
-not confirmed crossings of the robot's path: camera motion can also cause them.
-"""
 import argparse
 import csv
 import json
@@ -51,8 +46,6 @@ def scenario_labels(data, turn_degrees=20.0, crossing_margin=0.05,
     distance = steps.norm(dim=-1).sum(dim=1)
     early = path[:, 3]
     late = path[:, -1] - path[:, 3]
-    # Two half-horizon directions, plus endpoint bearing from the initial
-    # robot-forward axis (x). This is trajectory geometry, not measured yaw.
     cross = early[:, 0] * late[:, 1] - early[:, 1] * late[:, 0]
     dot = (early * late).sum(dim=1)
     bend = torch.atan2(cross, dot).abs().rad2deg()

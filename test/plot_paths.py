@@ -1,4 +1,3 @@
-"""Plot one stride-four clip with the five goal-free models."""
 import argparse
 from pathlib import Path
 

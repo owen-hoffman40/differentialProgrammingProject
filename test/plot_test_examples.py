@@ -1,4 +1,3 @@
-"""Plot one example per recording, ranked by turn angle or visible people."""
 import argparse
 import csv
 import json
